@@ -1,0 +1,46 @@
+{
+    "ma_so": [
+        "MÃ ĐƠN VỊ",
+        "MÃ SỐ",
+        "SỐ SỔ",
+        "CODE",
+        "MST",
+        "MÃ SỐ THUẾ"
+    ],
+    "ten_khach_hang": [
+        "TÊN ĐƠN VỊ",
+        "TÊN DOANH NGHIỆP",
+        "HỌ TÊN",
+        "TÊN ĐV",
+        "NGƯỜI NỘP"
+    ],
+    "dia_chi": [
+        "ĐỊA CHỈ",
+        "NƠI CƯ TRÚ",
+        "ĐỊA CHỈ LIÊN HỆ",
+        "HKTT",
+        "TRỤ SỞ"
+    ],
+    "so_tien": [
+        "SỐ TIỀN",
+        "TỔNG NỢ",
+        "NỢ ĐỌNG",
+        "TIỀN PHẢI ĐÓNG",
+        "THÀNH TIỀN",
+        "TỔNG SỐ TIỀN",
+        "TỔNG SỐ TIỀN CHẬM ĐÓNG"
+    ],
+    "so_lao_dong": [
+        "SỐ LAO ĐỘNG",
+        "LAO ĐỘNG",
+        "SỐ LĐ",
+        "LĐ",
+        "SLĐ"
+    ],
+    "so_thang_no": [
+        "SỐ THÁNG",
+        "THỜI GIAN NỢ",
+        "SỐ THÁNG NỢ",
+        "THÁNG"
+    ]
+}

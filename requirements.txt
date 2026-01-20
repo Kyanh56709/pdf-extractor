@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+pandas
+pdfplumber
+google-genai
+python-dotenv
+thefuzz
+sqlalchemy
+psycopg2-binary
+openpyxl
+celery[redis]
+redis
+aiofiles
+python-json-logger

@@ -1,0 +1,52 @@
+services:
+  # 1. Redis 
+  redis:
+    image: redis:7-alpine
+
+  # 2. Database (Postgres)
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: abcd1234
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: .
+    command: uvicorn app.api_server:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DB_URL=postgresql://postgres:abcd1234@db:5432/postgres
+    volumes:
+      - .:/app
+      - ./app/temp_uploads:/app/app/temp_uploads
+      - ./app/outputs:/app/app/outputs
+    depends_on:
+      - redis
+      - db
+
+  worker:
+    build: .
+    command: celery -A app.worker.celery_app worker --loglevel=info
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DB_URL=postgresql://postgres:abcd1234@db:5432/postgres
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - .:/app
+      - ./app/temp_uploads:/app/app/temp_uploads
+      - ./app/outputs:/app/app/outputs
+    depends_on:
+      - redis
+      - db
+
+volumes:
+  postgres_data:
